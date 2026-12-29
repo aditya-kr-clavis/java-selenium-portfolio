@@ -1,9 +1,11 @@
 package com.portfolio.driver;
 
-import com.portfolio.config.Config;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -12,6 +14,9 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
+
+import com.portfolio.config.Config;
 
 /**
  * Opens and closes browsers. ThreadLocal gives each test thread its own browser,
@@ -44,7 +49,7 @@ public final class DriverFactory {
 
     private static WebDriver create(String browser) {
         return switch (browser) {
-            case "chrome" -> new ChromeDriver(chromium(new ChromeOptions()));
+        	case "chrome" -> chrome();
             case "edge" -> new EdgeDriver(chromium(new EdgeOptions()));
             case "firefox" -> {
                 FirefoxOptions options = new FirefoxOptions();
@@ -56,6 +61,18 @@ public final class DriverFactory {
             }
             default -> throw new IllegalArgumentException("Unknown browser: " + browser);
         };
+    }
+    private static WebDriver chrome() {
+        ChromeOptions options = chromium(new ChromeOptions());
+        String gridUrl = Config.get("grid.url");
+        if (gridUrl.isEmpty()) {
+            return new ChromeDriver(options);
+        }
+        try {
+            return new RemoteWebDriver(new URL(gridUrl), options);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException("Wrong grid.url: " + gridUrl, e);
+        }
     }
 
     private static <T extends ChromiumOptions<T>> T chromium(T options) {
