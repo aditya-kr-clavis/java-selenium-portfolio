@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="API" parallel="methods" thread-count="3" data-provider-thread-count="2">
+  <listeners>
+    <listener class-name="com.portfolio.listeners.ReportListener"/>
+  </listeners>
+  <test name="API">
+    <classes>
+      <class name="com.portfolio.api.BookingApiTest"/>
+    </classes>
+  </test>
+</suite>
