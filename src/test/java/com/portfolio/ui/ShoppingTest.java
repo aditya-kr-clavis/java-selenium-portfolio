@@ -28,7 +28,7 @@ public class ShoppingTest extends BaseUiTest {
         assertThat(products.openCart().itemNames()).containsExactly(BACKPACK, BIKE_LIGHT);
     }
     
- // new test
+ 
     @Test
     public void removedProductLeavesCart() {
         CartPage cart = loggedIn().addToCart(BACKPACK).addToCart(BIKE_LIGHT).openCart();

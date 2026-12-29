@@ -17,7 +17,7 @@ public class CartPage extends BasePage {
         return texts(ITEM_NAMES);
     }
     
- // new method
+
     public CartPage remove(String productName) {
         click(dataTest("remove-" + productName.toLowerCase().replace(' ', '-')));
         return this;
