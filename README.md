@@ -48,7 +48,17 @@ After a run, open `target/report.html`. A failed UI test has a screenshot there.
 * **What problem did you debug?** Creating a booking failed with status 418. REST Assured's `ContentType.JSON` sends several types in the `Accept` header, but this API takes only `application/json`. Sending that exact value fixed it.
 * **What looked odd in the API?** It answers 200 for a wrong password and 201 for a delete. The tests record what it does today, and comments say what would be usual.
 
-## Ideas for next steps
 
-Run the tests in Docker.
+
+## Run it in Docker
+
+You only need Docker. Run all tests in one container:
+
+    docker build -t portfolio-tests .
+    docker run --rm portfolio-tests
+
+Run the UI tests on Selenium Grid:
+
+    docker compose run --rm --build tests
+    docker compose down
 
