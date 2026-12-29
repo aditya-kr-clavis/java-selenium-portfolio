@@ -2,6 +2,7 @@
 <suite name="UI" parallel="methods" thread-count="3" data-provider-thread-count="2">
   <listeners>
     <listener class-name="com.portfolio.listeners.ReportListener"/>
+    <listener class-name="com.portfolio.listeners.ResultsDbListener"/>
   </listeners>
   <test name="UI">
     <classes>

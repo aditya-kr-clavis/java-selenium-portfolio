@@ -1,24 +1,48 @@
 services:
- chrome:
-  image: selenium/standalone-chrome:4.55.0
-  shm_size: 2gb
-  ports:
-    - "4444:4444"
-    - "7900:7900"
-  environment:
-    SE_NODE_MAX_SESSIONS: 3
-    SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
-  healthcheck:
-    test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
-    interval: 5s
-    timeout: 10s
-    retries: 12
+  chrome:
+    image: selenium/standalone-chrome:4.55.0
+    shm_size: 2gb
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+    environment:
+      SE_NODE_MAX_SESSIONS: 3
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
 
- tests:
-  build: .
-  depends_on:
-    chrome:
-      condition: service_healthy
-  command: ["mvn", "-B", "test", "-Dsuite=ui", "-Dgrid.url=http://chrome:4444"]
-  volumes:
-    - ./target:/app/target
+  tests:
+    build: .
+    depends_on:
+      chrome:
+        condition: service_healthy
+    command: ["mvn", "-B", "test", "-Dsuite=ui", "-Dgrid.url=http://chrome:4444"]
+    volumes:
+      - ./target:/app/target
+
+  db:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: results
+      POSTGRES_USER: tester
+      POSTGRES_PASSWORD: local-demo-only
+    volumes:
+      - db-data:/var/lib/postgresql
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - db
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  db-data:
+  grafana-data:
