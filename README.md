@@ -26,6 +26,14 @@ You need JDK 17 or newer, Maven and Chrome. Selenium finds the matching browser 
 In Windows PowerShell, put quotes around each `-D` option, for example `mvn test "-Dsuite=api"`.
 
 After a run, open `target/report.html`. A failed UI test has a screenshot there.
+## Test results dashboard
+
+Each test result is saved in PostgreSQL and shown in Grafana.
+<img width="959" height="459" alt="grafana" src="https://github.com/user-attachments/assets/f19a3911-5484-4a25-a223-3e35a9d00b2f" />
+<img width="653" height="250" alt="Screenshot 2026-12-29 173157" src="https://github.com/user-attachments/assets/faeaa9ea-f2b9-47fc-b8ce-4d9dc46ff716" />
+<img width="634" height="245" alt="Screenshot 2026-12-29 173142" src="https://github.com/user-attachments/assets/116e6239-bd77-46e7-861d-07e4f4a62cdb" />
+
+
 
 ## What each part is for
 
