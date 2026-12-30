@@ -1,6 +1,6 @@
 # Java Selenium portfolio project
 
-[[Tests](https://github.com/aditya-kr-clavis/java-selenium-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/aditya-kr-clavis/java-selenium-portfolio/actions/workflows/tests.yml)
+[![Tests](https://github.com/aditya-kr-clavis/java-selenium-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/aditya-kr-clavis/java-selenium-portfolio/actions/workflows/tests.yml)
 
 
 
